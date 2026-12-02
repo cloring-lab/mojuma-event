@@ -1,0 +1,13 @@
+<style>
+/* 첫 화면 이벤트 띠(10/16) — 인스타 이벤트로 들어온 사람에게 고백 코너가 어디 있는지 알려 준다. 누르면 띠로 내려간다 */
+.evbar{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;background:#D3FF30;color:#111;
+ font-size:14px;font-weight:700;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;word-break:keep-all}
+.evbar em{font-style:normal;font-weight:800}
+.evbar svg{width:14px;height:14px;flex:0 0 auto;transition:transform .2s}
+.evbar:hover svg{transform:translateY(2px)}
+@media(max-width:420px){.evbar{font-size:13px}}
+html{scroll-behavior:smooth}
+#confess{scroll-margin-top:28px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<a class=evbar href="#confess"><span>고백 남기면 <em>회 &amp; 피자</em> 기프티콘 추첨</span><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 aria-hidden=true><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>

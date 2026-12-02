@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+node_modules/
+.env
+.wrangler/
+dist/
+screen/landing/landing.html
+screen/landing/offer_preview/

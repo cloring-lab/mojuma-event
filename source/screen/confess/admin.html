@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>회피자의 고백 — 숨김 글 관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<!-- 신고로 자동 숨김된 고백을 되살리거나 삭제한다(11/19). 열쇠는 Pages 비밀값 ADMIN_KEY — 이 탭을 닫으면 잊는다 -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;background:#F4F4F2;color:#111111;
+ letter-spacing:-.01em;padding:40px 20px 80px}
+main{max-width:720px;margin:0 auto}
+h1{font-size:22px;font-weight:800;line-height:1.3}
+.sub{margin-top:6px;font-size:14px;color:#5F6068;line-height:1.5}
+form{display:flex;gap:8px;margin-top:24px}
+form[hidden]{display:none}
+input{flex:1;height:44px;padding:0 14px;border:1px solid #CFCFD4;background:#FFFFFF;font:inherit;font-size:15px}
+button{height:44px;padding:0 18px;border:0;background:#111111;color:#FFFFFF;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#status{margin-top:20px;font-size:14px;color:#5F6068;min-height:20px}
+ul{list-style:none;padding:0;margin-top:12px;border-top:1px solid #111111}
+li{padding:18px 0;border-bottom:1px solid #DCDCE0}
+.body{font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;column-gap:14px;margin-top:6px;font-size:13px;color:#5F6068}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts button{height:36px;padding:0 14px;font-size:13px}
+.acts .del{background:#FFFFFF;color:#111111;border:1px solid #111111}
+</style>
+</head>
+<body>
+<main>
+<h1>숨김 글 관리</h1>
+<p class="sub">신고가 쌓여 자동으로 숨겨진 고백이에요. 되살리면 신고 수가 0이 되고, 이미 신고한 사람은 다시 신고할 수 없어요. 삭제한 글은 화면에 다시 나오지 않아요.</p>
+<form id="login">
+  <input id="key" type="password" autocomplete="current-password" placeholder="관리자 열쇠" aria-label="관리자 열쇠" required>
+  <button type="submit">열기</button>
+</form>
+<p id="status" role="status"></p>
+<ul id="list"></ul>
+</main>
+<script>
+(() => {
+  const API = '/api/confess/admin';
+  const STORE = 'confessAdminKey';
+  const SITE = { prod: '운영', preview: '프리뷰' };
+  const $ = (id) => document.getElementById(id);
+  const status = (text) => { $('status').textContent = text; };
+  let key = sessionStorage.getItem(STORE) || '';
+
+  async function call(opts = {}) {
+    const res = await fetch(API, { ...opts, headers: { ...(opts.headers || {}), authorization: `Bearer ${key}` } });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { sessionStorage.removeItem(STORE); key = ''; $('login').hidden = false; }
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  const when = (sec) => new Date(sec * 1000).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  function row(post) {
+    const li = document.createElement('li');
+    const body = document.createElement('p');
+    body.className = 'body';
+    body.textContent = post.body;   // 고백 원문 — innerHTML 금지(XSS)
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    for (const text of [`#${post.id}`, SITE[post.site] || post.site, post.nick || '-', when(post.created_at), `신고 ${post.reports}`, `나도 그랬어 ${post.amen}`]) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      meta.append(span);
+    }
+    const acts = document.createElement('div');
+    acts.className = 'acts';
+    for (const [action, label, cls] of [['restore', '되살리기', ''], ['delete', '삭제', 'del']]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      if (cls) b.className = cls;
+      b.addEventListener('click', () => act(post.id, action, label, li));
+      acts.append(b);
+    }
+    li.append(body, meta, acts);
+    return li;
+  }
+
+  async function act(id, action, label, li) {
+    if (!confirm(`#${id} 글을 ${label}할까요?`)) return;
+    li.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      await call({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, action }) });
+      li.remove();
+      status(`#${id} ${label} 완료, 남은 글 ${$("list").children.length}개`);
+    } catch (err) {
+      li.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+      status(err.message);
+    }
+  }
+
+  async function load() {
+    status('불러오는 중');
+    try {
+      const { posts } = await call();
+      $('login').hidden = true;
+      $('list').replaceChildren(...posts.map(row));
+      status(posts.length ? `숨김 글 ${posts.length}개` : '숨김 글이 없어요');
+    } catch (err) {
+      status(err.message);
+    }
+  }
+
+  $('login').addEventListener('submit', (e) => {
+    e.preventDefault();
+    key = $('key').value.trim();
+    sessionStorage.setItem(STORE, key);
+    $('key').value = '';
+    load();
+  });
+  if (key) load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 운영 배포 설정(Cloudflare Pages). 회사 인프라로 옮기면 참고용
+# gmc-mojuma 운영(회피자의 고백). 고백은 D1의 confess_* 표에 쌓인다
+name = "gmc-mojuma"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "public"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mojuma-confess"   # 배포하는 쪽 D1 이름으로
+database_id = "<D1 데이터베이스 ID — 배포하는 쪽 값으로>"

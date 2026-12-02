@@ -1,0 +1,22 @@
+# 모르면 미국 주식하지 마라
+
+> 환율·세금·물가·금리 A to Z. 알쏭달쏭한 경제지표부터 더 똑똑하게 투자하는 법까지. 모르면 주식하지 마라.
+
+중앙일보 x 블룸버그 투자 정보 플랫폼 Global Money Club(GMC)의 미국 주식 입문 시리즈 모음 페이지입니다.
+
+## 시리즈
+
+- [모르면 미장하지 마라 프롤로그: 주식은 샀는데, 공부는 미룬 당신에게](https://www.joongang.co.kr/gmc/article/25464697)
+- [모르면 미장하지 마라 ①환율편: 주가 20% 올랐는데 내 돈은 왜 줄지?](https://www.joongang.co.kr/gmc/article/25464803)
+- [모르면 미장하지 마라 ②ETF편: SPY, VOO, IVV 중 뭘 사야 할까?](https://www.joongang.co.kr/gmc/article/25464907)
+- [모르면 미장하지 마라 ③배당편: 배당 재투자, 10년 뒤 2700만원 차이](https://www.joongang.co.kr/gmc/article/25465040)
+- [모르면 미장하지 마라 ④세금편: 엔비디아로 1000만원 벌면 세금은?](https://www.joongang.co.kr/gmc/article/25468490)
+- [모르면 미장하지 마라 ⑤실적·공시편: 매출 10조원이 ‘실망’인 이유](https://www.joongang.co.kr/gmc/article/25468623)
+- [모르면 미장하지 마라 ⑥투자정보편: 내 종목 7% 급락, 어디부터 볼까?](https://www.joongang.co.kr/gmc/article/25468753)
+- [모르면 주식하지 마라 ①물가지표 편](https://www.joongang.co.kr/gmc/article/25370819)
+- [모르면 주식하지 마라 ②고용지표 편](https://www.joongang.co.kr/gmc/article/25372369)
+- [모르면 주식하지 마라 ③소비지표 편](https://www.joongang.co.kr/gmc/article/25372571)
+- [모르면 주식하지 마라 ④기업활동지표 편](https://www.joongang.co.kr/gmc/article/25373373)
+- [모르면 주식하지 마라 ⑤주택·부동산지표 편](https://www.joongang.co.kr/gmc/article/25377331)
+- [모르면 주식하지 마라 ⑥무역·국제지표 편](https://www.joongang.co.kr/gmc/article/25402018)
+- [모르면 주식하지 마라 ⑦통화·신용지표 편](https://www.joongang.co.kr/gmc/article/25376111)

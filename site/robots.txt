@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /event/
+
+Sitemap: https://mojuma.globalmoneyclub.co.kr/sitemap.xml
