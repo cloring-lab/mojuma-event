@@ -32,10 +32,19 @@ const hit = (text) => {
 // 통과하면 { ok: true, text }, 아니면 { ok: false, reason } — reason은 화면에 그대로 보여준다
 const INVISIBLE = /[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]/g;
 
+export const MAX_LINES = 5;
+
+// 줄바꿈은 쓴 그대로 살린다(12/3). 빈 줄은 한 줄로 줄이고,
+// 피드 쪽지가 세로로 길어지지 않게 MAX_LINES 줄을 넘는 줄바꿈은 띄어쓰기로 붙인다
+const tidyLines = (text) => {
+  const lines = text.split(/\r\n?|\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return [...lines.slice(0, MAX_LINES - 1), lines.slice(MAX_LINES - 1).join(' ')].filter(Boolean).join('\n');
+};
+
 export function checkBody(raw) {
   if (typeof raw !== 'string') return { ok: false, reason: '고백을 적어주세요' };
   // 보이지 않는 문자(제로폭·방향 제어·BOM)는 먼저 지운다 — 「씨​발」처럼 끼워 금칙어를 피하던 것(10/23 시험)
-  const text = raw.replace(INVISIBLE, '').replace(/\s+/g, ' ').trim();
+  const text = tidyLines(raw.replace(INVISIBLE, ''));
   if (text.length < MIN_LEN) return { ok: false, reason: '조금만 더 털어놔 주세요' };
   if (text.length > MAX_LEN) return { ok: false, reason: `${MAX_LEN}자까지만 고백할 수 있어요` };
   if (LINKISH.test(text) || PHONE.test(text)) return { ok: false, reason: '링크나 연락처는 남길 수 없어요' };

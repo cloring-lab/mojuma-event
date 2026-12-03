@@ -18,6 +18,20 @@ test('collapses whitespace and trims', () => {
   assert.equal(checkBody('  배당락일   다음 날 샀어요 ').text, '배당락일 다음 날 샀어요');
 });
 
+test('keeps line breaks as typed, tidying spaces around them', () => {
+  assert.equal(checkBody('주식님\n저는 고백합니다').text, '주식님\n저는 고백합니다');
+  assert.equal(checkBody('주식님  \r\n  저는\t고백합니다\n').text, '주식님\n저는 고백합니다');
+});
+
+test('squeezes blank lines and caps the number of lines', () => {
+  assert.equal(checkBody('물렸다\n\n\n\n살려줘').text, '물렸다\n살려줘');
+  assert.equal(checkBody('가\n나\n다\n라\n마\n바\n사').text, '가\n나\n다\n라\n마 바 사');
+});
+
+test('still catches banned words split across lines', () => {
+  assert.equal(checkBody('개새\n끼 매수').ok, false);
+});
+
 test('blocks profanity even when split with spaces or symbols', () => {
   for (const t of ['아 씨발 또 물렸네', '시.발 진짜', '병*신 같은 매수', '개 새 끼', 'ㅅㅂ']) {
     assert.equal(checkBody(t).ok, false, t);

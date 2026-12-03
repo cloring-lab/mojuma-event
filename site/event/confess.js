@@ -265,16 +265,11 @@
   }
 
   // ── 이벤트 ──
-  // 넓은 칸이지만 고백은 한 줄짜리 — 엔터는 줄바꿈 대신 올리기(한글 조합 중 엔터는 무시)
+  // 엔터는 줄바꿈, 올리기는 「고백」 버튼으로만(12/3 — 덜 쓴 글이 엔터 한 번에 올라가서)
   const MAX_CHARS = Number(input.maxLength) || 80;
   const RETRY_COUNTDOWN_MAX_SEC = 10;   // 이보다 길게 기다리라는 응답(시간당 상한)은 안내 문구만
   const showCount = () => { cnt.textContent = `${input.value.length}/${MAX_CHARS}`; };
   input.addEventListener('input', showCount);
-  input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
-    e.preventDefault();
-    form.requestSubmit();
-  });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = input.value.trim();
