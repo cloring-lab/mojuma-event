@@ -5,11 +5,11 @@
 
 | 폴더 | 무엇 |
 |---|---|
-| `site/` | 운영 중인 정적 파일. `site/event/index.html`에 CSS·스크립트 포함 |
+| `site/` | 운영 중인 정적 파일(12/11 기준). `site/event/index.html`에 CSS·스크립트 포함 |
 | `functions/` | 서버 코드(Cloudflare Pages Functions) — 고백 API `/api/confess/*` |
-| `source/` | 원본 소스(화면·서버·DB·빌드). `site/`는 여기서 빌드된 결과 |
-| `design/` | 전체 화면 캡처(모바일 390·PC 1440)와 숨은 상태 캡처 |
-| `docs/` | 화면 명세(`SPEC.md`), 문구 전체(`COPY.md`) |
+| `source/` | 원본 소스(화면·서버·DB·빌드). 서버·DB는 최신, 화면(`screen/`)은 12/2 기준 — 이후 화면 수정은 `site/event/index.html`에만 반영 |
+| `design/` | 전체 화면 캡처(모바일 390·PC 1440)와 숨은 상태 캡처(12/2 기준) |
+| `docs/` | 화면 명세(`SPEC.md`), 문구 전체(`COPY.md`)(12/2 기준) |
 
 ## 바로 띄워 보기
 
